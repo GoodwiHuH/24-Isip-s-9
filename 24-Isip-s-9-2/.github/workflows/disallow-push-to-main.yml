@@ -1,0 +1,16 @@
+name: Prevent Direct Push to Main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  disallow-push:
+    runs-on: ubuntu-latest
+    name: Block direct push to main
+    steps:
+      - name: Check for direct push to main
+        run: |
+          echo "::error::Прямые пуши в ветку 'main' запрещены. Используйте Pull Request."
+          exit 1

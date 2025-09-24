@@ -1,0 +1,15 @@
+name: Запрет прямых пушей в main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  block-push-to-main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Блокировка прямого пуша
+        run: |
+          echo "::error::Прямые коммиты и пуши в ветку 'main' запрещены. Используйте Pull Request."
+          exit 1
